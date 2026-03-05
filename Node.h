@@ -10,7 +10,6 @@ static const char ADDITION = '+', MULTIPLY = '*', SUBTRACT = '-', DIVISION = '/'
 class Node
 {
 public:
-	static const char ADDITION = '+', MULTIPLY = '*', SUBTRACT = '-', DIVISION = '/';
 	virtual ~Node() {}
 	virtual Node* clone() const = 0;
 	virtual int compute(const std::map<std::string, int>& varMap) const = 0;

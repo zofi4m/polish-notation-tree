@@ -40,7 +40,7 @@ template<typename T, typename E>
 Result<T, E>::Result(std::vector<E*>& errors) : errors(errors) {}
 
 template<typename T, typename E>
-Result<T, E>::Result(const Result<T, E>& other) : ptValue(other.errors.empty() ? nullptr : new T(*other.ptValue))
+Result<T, E>::Result(const Result<T, E>& other) : ptValue(other.errors.empty() ? new T(*other.ptValue) : nullptr)
 {
 	for (int i = 0; i < other.errors.size(); i++)
 	{
@@ -107,7 +107,7 @@ T Result<T, E>::getValue()
 {
 	if (!isSuccess())
 	{
-		//TODO: handle it somehow
+		//exception would be better
 		return T();
 	}
 	return *ptValue;
